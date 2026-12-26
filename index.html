@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5. Ayımız ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffd6e7, #fff0f5, #ffc1dc);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 650px;
+  padding: 35px 20px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 30px;
+  box-shadow: 0 10px 40px #e78dbb55;
+}
+
+h1 {
+  color: #d63384;
+  font-size: 30px;
+}
+
+.subtitle {
+  color: #a34c75;
+  margin-bottom: 35px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.choice {
+  width: 230px;
+  min-height: 90px;
+  border: 2px solid #f2a6ca;
+  border-radius: 20px;
+  background: white;
+  color: #bd397a;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform .4s ease, opacity .5s ease;
+  padding: 15px;
+}
+
+.luxury {
+  letter-spacing: 2px;
+  position: relative;
+  z-index: 2;
+}
+
+.bigmac {
+  background: #fff3d8;
+  border-color: #e7ae45;
+  color: #a66b12;
+  transform-origin: center;
+  z-index: 3;
+  position: relative;
+}
+
+#success {
+  display: none;
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 95%;
+  color: #d63384;
+  font-size: clamp(27px, 6vw, 48px);
+  font-weight: 900;
+  text-shadow: 0 3px 15px white;
+  animation: pop .7s ease;
+  pointer-events: none;
+}
+
+@keyframes pop {
+  0% { scale: .2; }
+  80% { scale: 1.15; }
+  100% { scale: 1; }
+}
+
+.floating {
+  position: fixed;
+  bottom: -100px;
+  pointer-events: none;
+  z-index: 10;
+  animation: fly 5s linear forwards;
+}
+
+@keyframes fly {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-115vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>5. AYIMIZA ÖZEL 💗</h1>
+
+  <p class="subtitle">
+    Aşkımmm 5. aya özel ne hediye istiyosunnnn???
+  </p>
+
+  <div class="options">
+
+    <button class="choice luxury" onclick="luxuryClick()">
+      CHANEL 🖤<br>
+      HERMÈS 🧡
+    </button>
+
+    <button class="choice bigmac" id="bigmac" onclick="accept()">
+      🍔 BIG MAC MENÜ 🍟
+    </button>
+
+  </div>
+
+</div>
+
+<div id="success">
+  AFERİNN MAYMİKİMEEE 💗💗💗
+</div>
+
+<script>
+
+let clicks = 0;
+let finished = false;
+
+function luxuryClick() {
+
+  if (finished) return;
+
+  clicks++;
+
+  const bigmac = document.getElementById("bigmac");
+  const luxury = document.querySelector(".luxury");
+
+  // Her tıklamada daha fazla büyüsün
+  let scale = 1 + clicks * 0.55;
+
+  bigmac.style.transform = `scale(${scale})`;
+
+  // Chanel Hermes seçeneği tamamen kaybolsun
+  if (scale >= 3.5) {
+    luxury.style.opacity = "0";
+    luxury.style.pointerEvents = "none";
+  }
+
+}
+
+function accept() {
+
+  if (finished) return;
+
+  finished = true;
+
+  document.getElementById("success").style.display = "block";
+
+  document.querySelector(".subtitle").innerText =
+    "İŞTE BENİM AKILLI MAYMİKİMMM 💗";
+
+  document.querySelectorAll(".choice").forEach(btn => {
+    btn.style.pointerEvents = "none";
+  });
+
+  // Sürekli uçuşan kalpler ve balonlar
+  setInterval(() => {
+
+    createFloating("💗");
+    createFloating("💕");
+    createFloating("❤️");
+
+    const texts = ["9/10", "uzun paragraf", "mum.."];
+
+    createFloating(
+      texts[Math.floor(Math.random() * texts.length)],
+      true
+    );
+
+  }, 250);
+
+}
+
+function createFloating(content, balloon = false) {
+
+  const el = document.createElement("div");
+
+  el.className = "floating";
+
+  el.innerText = balloon ? `🎈 ${content} 🎈` : content;
+
+  el.style.left = Math.random() * 90 + "vw";
+
+  el.style.fontSize = balloon ? "22px" : "30px";
+
+  el.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+  document.body.appendChild(el);
+
+  setTimeout(() => {
+    el.remove();
+  }, 7500);
+
+}
+
+</script>
+
+</body>
+</html>
